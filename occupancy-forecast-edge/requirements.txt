@@ -1,17 +1,16 @@
 # Pinned so a rebuild months from now reproduces the model that is running.
-pandas==3.0.6
-numpy==2.5.3
-# Never below 22.0.0: pyarrow 21.0.0's aarch64 wheel inlined ARMv8.1 LSE atomics
-# in bundled mimalloc and aborted on a Pi 4 (apache/arrow#47766). 23.0.1 for
-# CVE-2026-25087.
-pyarrow==25.0.1
-scikit-learn==1.9.1
+pandas==3.1.2
+numpy==2.6.0
+# Never below 26.0.1: 21.0.0's aarch64 wheel inlines ARMv8.1 LSE atomics a Pi 4
+# cannot run (apache/arrow#47766); 26.0.0 and earlier carry CVE-2026-111497.
+pyarrow==27.0.0
+scikit-learn==1.10.0
 # Arrives with scikit-learn; pinned because train.py imports it directly.
 joblib==1.6.0
-paho-mqtt==2.1.0
-fastapi==0.141.1
-uvicorn==0.54.0
-holidays==0.105
+paho-mqtt==2.2.0
+fastapi==0.170.8
+uvicorn==0.58.0
+holidays==0.111
 # listen.py uses the SYNC client; an asyncio one would mean a second event loop
 # beside uvicorn's. Pure Python.
-websockets==17.1
+websockets==17.4

@@ -52,7 +52,7 @@ def test_the_time_comes_from_the_day_the_change_falls_on_not_today():
     assert change["direction"] == "leaving"
     assert change["at_from"] == "routine"
     at = _local(change)
-    assert at.dayofweek == 4, "Friday's routine, not Thursday's"
+    assert at.day_of_week == 4, "Friday's routine, not Thursday's"
     assert (at.hour, at.minute) == (8, 0)
 
 
@@ -82,10 +82,10 @@ def test_a_routine_hour_far_from_the_crossing_is_refused():
                                   departure_h=26, arrival_h=None)
     assert change["at_from"] == "crossing"
     at = _local(change)
-    assert (at.dayofweek, at.hour, at.minute) == (5, 17, 30)
+    assert (at.day_of_week, at.hour, at.minute) == (5, 17, 30)
     # Refused, not discarded: the panel still says what the routine expected.
     offered = _local(change, "routine_at")
-    assert (offered.dayofweek, offered.hour) == (5, 8)
+    assert (offered.day_of_week, offered.hour) == (5, 8)
 
 
 def test_a_weekday_with_too_few_departures_never_overrules_the_crossing():

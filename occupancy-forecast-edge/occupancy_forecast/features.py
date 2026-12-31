@@ -846,7 +846,7 @@ def _cyclical(local: pd.Series, prefix: str = "") -> pd.DataFrame:
     """Sine/cosine encodings of time-of-day, weekday and month: trees can split
     a raw hour but cannot see that 23:30 and 00:00 are adjacent."""
     slot = slot_of_day(local)
-    dow = local.dt.dayofweek
+    dow = local.dt.day_of_week
     month = local.dt.month
 
     out = pd.DataFrame(index=local.index)
