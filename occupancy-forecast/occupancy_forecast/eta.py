@@ -154,7 +154,7 @@ def feature_frame(frame: pd.DataFrame) -> pd.DataFrame:
         "dir_towards": (frame["direction"] == "towards").astype(float).to_numpy(),
         "dir_away": (frame["direction"] == "away_from").astype(float).to_numpy(),
         "hour": local.hour + local.minute / 60,
-        "dow": local.dayofweek,
+        "dow": local.day_of_week,
     }, index=frame.index)
     return out
 
