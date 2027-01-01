@@ -15,5 +15,13 @@ updates:
       numerical:
         patterns: ["numpy", "pandas", "pyarrow", "scikit-learn", "joblib"]
 
-  # No npm, deliberately: package-lock.json feeds panel/dist/.source-hash, so
-  # every lock bump would fail check-panel.sh until build-panel.sh is re-run.
+  # An npm PR lands red until build-panel.sh is re-run against it: the lock
+  # feeds panel/dist/.source-hash, which check-panel.sh compares back.
+  - package-ecosystem: npm
+    directory: "/occupancy-forecast-edge/panel"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      panel:
+        patterns: ["*"]

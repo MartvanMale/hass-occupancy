@@ -128,7 +128,7 @@ def label_days(table: pd.DataFrame) -> pd.DataFrame:
         rows.append({
             "subject": subject,
             "date": pd.Timestamp(date),
-            "dow": pd.Timestamp(date).dayofweek,
+            "dow": pd.Timestamp(date).day_of_week,
             "observed_slots": observed,
             "candidate": candidate,
             "left_today": bool(candidate and departure is not None),
@@ -352,7 +352,7 @@ def today(routine: dict, subject: str, at: pd.Timestamp | None = None) -> dict |
         return None
     at = at if at is not None else pd.Timestamp.now(tz="UTC")
     local = at.tz_convert(config.tzinfo())
-    weekday = (entry.get("by_weekday") or {}).get(str(int(local.dayofweek))) or {}
+    weekday = (entry.get("by_weekday") or {}).get(str(int(local.day_of_week))) or {}
     overall = entry.get("overall") or {}
 
     thin = weekday.get("n", 0) < MIN_WEEKDAY_SAMPLES
@@ -378,7 +378,7 @@ def today(routine: dict, subject: str, at: pd.Timestamp | None = None) -> dict |
     return_h, return_sd, return_from = hours("return")
     return {
         "probability": round(probability, 4),
-        "weekday": int(local.dayofweek),
+        "weekday": int(local.day_of_week),
         "n_weekday": int(weekday.get("n", 0)),
         "n_left_weekday": int(weekday.get("n_left", 0)),
         "departure_hour": departure_h,

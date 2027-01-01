@@ -41,7 +41,7 @@ def _cells(frame: pd.DataFrame) -> pd.DataFrame:
     local = _local(frame["time"])
     out = pd.DataFrame({
         "subject": frame["subject"].to_numpy(),
-        "dow": local.dt.dayofweek.to_numpy(),
+        "dow": local.dt.day_of_week.to_numpy(),
         "slot": (local.dt.hour * (60 // config.GRID_MINUTES)
                  + local.dt.minute // config.GRID_MINUTES).to_numpy(),
         "home": (frame[train.RESIDUAL_BASE] >= evaluate.HOME_THRESHOLD).astype(float),
@@ -66,7 +66,7 @@ def _target_cell(scored: pd.DataFrame) -> pd.DataFrame:
     target = scored["time"] + pd.to_timedelta(scored[features.HORIZON_COLUMN], unit="h")
     local = _local(target)
     return pd.DataFrame({
-        "dow": local.dt.dayofweek.to_numpy(),
+        "dow": local.dt.day_of_week.to_numpy(),
         "slot": (local.dt.hour * (60 // config.GRID_MINUTES)
                  + local.dt.minute // config.GRID_MINUTES).to_numpy(),
     }, index=scored.index)
