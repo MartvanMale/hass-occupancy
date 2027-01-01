@@ -67,7 +67,7 @@ def _target_calendar(table: pd.DataFrame, horizon: int) -> pd.DataFrame:
     """
     local = (table["time"] + pd.Timedelta(hours=horizon)).dt.tz_convert(config.TIMEZONE)
     return pd.DataFrame({
-        "_dow": local.dt.dayofweek,
+        "_dow": local.dt.day_of_week,
         "_slot": features.slot_of_day(local),
         "subject": table["subject"].to_numpy(),
     }, index=table.index)

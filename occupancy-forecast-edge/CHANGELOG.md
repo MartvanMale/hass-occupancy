@@ -1,5 +1,7 @@
 ## Unreleased
 
+## 0.7.2 - 2027-01-01
+
 ### Changed
 
 - **The libraries the add-on is built on are updated**: pandas to 3.1.2, numpy to 2.6.0, pyarrow to 27.0.0, scikit-learn to 1.10.0, fastapi to 0.170.8, uvicorn to 0.58.0, holidays to 0.111, paho-mqtt to 2.2.0 and websockets to 17.4. The pyarrow update fixes a security problem (CVE-2026-111497) in a feature the add-on does not use. The models saved by the previous version are not reused, so the add-on retrains on its first start after this update and publishes no forecast until that training finishes.

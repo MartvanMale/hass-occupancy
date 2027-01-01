@@ -378,7 +378,7 @@ def today(routine: dict, subject: str, at: pd.Timestamp | None = None) -> dict |
         return None
     at = at or pd.Timestamp.now(tz="UTC")
     local = at.tz_convert(config.tzinfo())
-    dow = str(int(local.dayofweek))
+    dow = str(int(local.day_of_week))
     weekday = (entry.get("by_weekday") or {}).get(dow) or {}
     overall = entry.get("overall") or {}
 
@@ -403,7 +403,7 @@ def today(routine: dict, subject: str, at: pd.Timestamp | None = None) -> dict |
     return_h, return_sd, return_from = hours("return")
     return {
         "probability": round(probability, 4),
-        "weekday": int(local.dayofweek),
+        "weekday": int(local.day_of_week),
         "n_weekday": int(weekday.get("n", 0)),
         "n_out_weekday": int(weekday.get("n_out", 0)),
         "departure_hour": departure_h,

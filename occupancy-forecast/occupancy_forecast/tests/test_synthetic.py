@@ -155,7 +155,7 @@ def test_the_irregular_weekday_profile_is_not_two_flat_levels():
     """A rota kept exactly gives two flat levels -- work days and not -- and
     that gap is exactly what per-weekday climatology needs to be optimal."""
     def spread(frame):
-        by_day = frame.groupby(pd.DatetimeIndex(frame.index).dayofweek).mean()
+        by_day = frame.groupby(pd.DatetimeIndex(frame.index).day_of_week).mean()
         return (by_day.max() - by_day.min()).max()
 
     rota = _home(days=400, seed=7, realistic=True, missing=False)
