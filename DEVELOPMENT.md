@@ -208,7 +208,10 @@ Docker. `deploy-edge.sh` and
 ssh alias for one particular box, so they do nothing useful in a fresh clone.
 
 Versions are documentation rather than a mechanism: stable is semver and moves
-only on a promotion, edge is `<next-stable>-dev`. Both changelogs are
+only on a promotion, edge is `<next-stable>-dev`. Edge takes a `.N` suffix when
+work has to reach pre-release users before the next promotion, so `0.7.2-dev`
+becomes `0.7.2-dev.1` and never `0.7.3-dev`. The pre-release store offers an
+update only when the version string moves. Both changelogs are
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). What a bump means:
 
 - **MAJOR** — something the user has to act on: a renamed or removed MQTT topic,
